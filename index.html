@@ -1334,20 +1334,6 @@
 
     <h2 class="portal-title">Akses Link<br>Arsip Visual Novel</h2>
 
-    <!-- KARTU INFORMASI STATUS SYSTEM PORTAL (QUERY_PORTAL_REMOTE) -->
-    <div id="systemStatusCard" class="system-status-card status-active">
-      <div class="system-status-header">
-        Status System Portal Akses
-      </div>
-      <div class="system-status-badge-row">
-        <span id="systemStatusBadge" class="status-badge badge-stable">🟢 STABLE SYSTEM</span>
-      </div>
-      <div id="systemStatusMessage" class="system-status-message-row">
-        Sistem berjalan normal.
-      </div>
-    </div>
-
-
     <!-- BADGE INFORMASI TOKEN & TIMER -->
     <div class="token-status-box" id="tokenStatusBox">
       🟢 <strong>Token Terverifikasi:</strong> Sesi aktif berakhir dalam <span class="token-timer" id="timerDisplay">05:00</span>
@@ -1948,32 +1934,8 @@
     };
 
     function checkRemoteServerStatus() {
-      fetch(SCRIPT_URL + "?action=get_server_config")
-        .then(res => res.json())
-        .then(data => {
-          if (data && (data.success || data.status || data.serverStatus)) {
-            const rawStatus = String(data.serverStatus || data.status || "ACTIVE").toUpperCase();
-            let normalizedStatus = "ACTIVE";
-            if (rawStatus.includes("UPDATE")) normalizedStatus = "UPDATE";
-            else if (rawStatus.includes("REPAIR")) normalizedStatus = "REPAIR";
-            else if (rawStatus.includes("DISABLE") || rawStatus.includes("OFF")) normalizedStatus = "DISABLE";
-            else if (rawStatus.includes("ACTIVE") || rawStatus.includes("ONLINE")) normalizedStatus = "ACTIVE";
-
-            const kondisi = data.kondisiServer || (normalizedStatus === "ACTIVE" ? "STABLE SYSTEM" : (normalizedStatus + " SYSTEM"));
-            const pesan = data.pesan || data.message || (normalizedStatus === "ACTIVE" ? "Sistem berjalan normal." : "");
-
-            remoteServerState = {
-              status: normalizedStatus,
-              kondisiServer: kondisi,
-              pesan: pesan
-            };
-
-            renderSystemStatusUI(remoteServerState);
-          }
-        })
-        .catch(err => {
-          console.warn("Gagal mengecek status remote server:", err);
-        });
+      // Dinonaktifkan agar tidak memanggil API get_server_config
+      return;
     }
 
     function renderSystemStatusUI(state) {
@@ -2363,19 +2325,35 @@
       const isPlatformLocked = platformSelect && platformSelect.disabled;
       const isPlatformValid = !isPlatformAreaVisible || isPlatformLocked || platformVal !== "";
 
+      // Cek apakah game yang dipilih berlabel PREMIUM_ONLY
+      const selectedGameObj = (gameVal && Array.isArray(masterGamesData))
+        ? masterGamesData.find(g => String(g.id || "").trim() === gameVal)
+        : null;
+      const selectedAksesLevel = selectedGameObj
+        ? String(selectedGameObj.accessLevel || selectedGameObj.aksesLevel || selectedGameObj.akses || selectedGameObj.access || selectedGameObj.akses_level || selectedGameObj.access_level || "").toUpperCase()
+        : "";
+      const isPremiumOnly = selectedAksesLevel === "PREMIUM_ONLY";
+
       // ── LAYER 3: Evaluasi Gabungan Statis + Dinamis (Kuota) per Tab ──────────
       if (currentTab === "FREE") {
-        if (isQuotaFull) {
+        if (isPremiumOnly) {
+          // [PREMIUM_ONLY] Game khusus premium: Tombol FREE dimatikan & label diubah
+          btn.disabled = true;
+          btn.innerText = "KHUSUS PREMIUM";
+        } else if (isQuotaFull) {
           // [DINAMIS] Kuota Gratis FULL (3/3): Tombol FREE dimatikan, user diarahkan ke Tab PREMIUM
           btn.disabled = true;
+          btn.innerText = "KLAIM AKSES";
         } else {
           // [STATIS] Kuota masih ada: Tombol ENABLE jika Kategori + Game + Platform + Email sudah diisi
           btn.disabled = !(isCatValid && isGameValid && isPlatformValid && isEmailValid);
+          btn.innerText = "KLAIM AKSES";
         }
       } else if (currentTab === "PREMIUM") {
         // [STATIS] Status kuota gratis DIABAIKAN di Tab PREMIUM
         // Tombol ENABLE jika Kategori + Game + Platform + Email + Kode Akses (10 digit) sudah diisi
         btn.disabled = !(isCatValid && isGameValid && isPlatformValid && isEmailValid && isKodeValid);
+        btn.innerText = "KLAIM AKSES";
       }
     }
 
