@@ -1095,18 +1095,22 @@
                 document.getElementById("downloadArea").style.display = "block";
             const selectGameElem = document.getElementById("selectGame");
             const gameTitleText = selectGameElem && selectGameElem.selectedIndex >= 0 ? selectGameElem.options[selectGameElem.selectedIndex].text : "";
-            renderQuickAccessInfo({
-              email: email,
-              gameTitle: gameTitleText,
-              isPremium: currentTab === "PREMIUM",
-              vipCode: kode,
-              tanggalAkses: data.tanggalAkses || data.tanggalKlaim,
-              tanggalExpired: data.tanggalExpired,
-              tanggalMasaTunggu: data.tanggalMasaTunggu || data.batasTunggu,
-              jumlahAkses: data.jumlahAkses || "0 / 3",
-              jumlahSlot: data.jumlahSlot || "1 / 1 TERPAKAI",
-              gamesList: data.gamesList || (data.aksesGame ? [data.aksesGame] : null)
-            });
+            try {
+              renderQuickAccessInfo({
+                email: email,
+                gameTitle: gameTitleText,
+                isPremium: currentTab === "PREMIUM",
+                vipCode: kode,
+                tanggalAkses: res.tanggalAkses || res.tanggalKlaim,
+                tanggalExpired: res.tanggalExpired,
+                tanggalMasaTunggu: res.tanggalMasaTunggu || res.batasTunggu,
+                jumlahAkses: res.jumlahAkses || "0 / 3",
+                jumlahSlot: res.jumlahSlot || "1 / 1 TERPAKAI",
+                gamesList: res.gamesList || (res.aksesGame ? [res.aksesGame] : null)
+              });
+            } catch (infoErr) {
+              console.warn("renderQuickAccessInfo warning:", infoErr);
+            }
           // Smart Download: tampilan tombol dikelola oleh renderSmartDownloadButtons()
                 
                 rawDriveUrl = res.driveUrl || "#"; // Lama (fallback)
@@ -1114,6 +1118,12 @@
                 rawDriveUrlPc = res.driveUrlPc || "";
                 currentTipeStorage = "FILE";
                 renderSmartDownloadButtons(res.hasAndroid, res.hasPc);
+
+                if (res.passwordZip) {
+                  const passElem = document.getElementById("passText2");
+                  if (passElem) passElem.innerText = res.passwordZip;
+                }
+
                 lockUserExit();
               }, 600);
             } else if (res.status === "FAILED" || res.status === "BLOCKED") {
