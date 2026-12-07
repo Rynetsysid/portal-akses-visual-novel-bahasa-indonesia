@@ -1113,7 +1113,7 @@
             }
           // Smart Download: tampilan tombol dikelola oleh renderSmartDownloadButtons()
                 
-                rawDriveUrl = res.driveUrl || "#"; // Lama (fallback)
+                rawDriveUrl = res.driveUrlAll || res.driveUrl || "#"; // All Device / fallback
                 rawDriveUrlAndroid = res.driveUrlAndroid || "";
                 rawDriveUrlPc = res.driveUrlPc || "";
                 currentTipeStorage = "FILE";
@@ -1391,7 +1391,7 @@
             });
           // Smart Download: tampilan tombol dikelola oleh renderSmartDownloadButtons()
 
-            rawDriveUrl = data.driveUrl || "#"; // Lama (fallback)
+            rawDriveUrl = data.driveUrlAll || data.driveUrl || "#"; // All Device / fallback
             rawDriveUrlAndroid = data.driveUrlAndroid || "";
             rawDriveUrlPc = data.driveUrlPc || "";
             currentTipeStorage = "FILE";
@@ -1508,13 +1508,13 @@
         if (hasFallbackAll) {
           btnAndroid.style.display = "flex";
           btnAndroid.setAttribute("onclick", "handleDriveClick('all')");
-          const titleEl = btnAndroid.querySelector(".dl-btn-title");
-          if (titleEl) titleEl.innerText = "Download File (All Device)";
+          const titleEl = btnAndroid.querySelector(".download-title");
+          if (titleEl) titleEl.innerText = "UNDUH FILE (ALL DEVICE)";
         } else {
           btnAndroid.style.display = hasAndroid ? "flex" : "none";
           btnAndroid.setAttribute("onclick", "handleDriveClick('android')");
-          const titleEl = btnAndroid.querySelector(".dl-btn-title");
-          if (titleEl) titleEl.innerText = "Download Android / JoiPlay";
+          const titleEl = btnAndroid.querySelector(".download-title");
+          if (titleEl) titleEl.innerHTML = 'UNDUH VERSI ANDROID <span class="platform-pill">JOIPLAY</span>';
         }
       }
 
