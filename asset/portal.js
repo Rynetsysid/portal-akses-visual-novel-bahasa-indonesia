@@ -1499,39 +1499,36 @@
      */
 
     function renderSmartDownloadButtons(hasAndroid, hasPc) {
-
       const btnAndroid = document.getElementById("btnDlAndroid");
-
       const btnPc      = document.getElementById("btnDlPc");
-
       const btnGroup   = document.getElementById("downloadButtonsGroup");
+      const hasFallbackAll = !hasAndroid && !hasPc && !!rawDriveUrl && rawDriveUrl !== "#";
 
-
-
-      if (btnAndroid) btnAndroid.style.display = hasAndroid ? "flex" : "none";
-
-      if (btnPc)      btnPc.style.display      = hasPc      ? "flex" : "none";
-
-
-
-      // Mode dual: tambahkan class mode-dual agar layout desktop berdampingan
-
-      if (btnGroup) {
-
-        if (hasAndroid && hasPc) {
-
-          btnGroup.classList.add("mode-dual");
-
+      if (btnAndroid) {
+        if (hasFallbackAll) {
+          btnAndroid.style.display = "flex";
+          btnAndroid.setAttribute("onclick", "handleDriveClick('all')");
+          const titleEl = btnAndroid.querySelector(".dl-btn-title");
+          if (titleEl) titleEl.innerText = "Download File (All Device)";
         } else {
-
-          btnGroup.classList.remove("mode-dual");
-
+          btnAndroid.style.display = hasAndroid ? "flex" : "none";
+          btnAndroid.setAttribute("onclick", "handleDriveClick('android')");
+          const titleEl = btnAndroid.querySelector(".dl-btn-title");
+          if (titleEl) titleEl.innerText = "Download Android / JoiPlay";
         }
-
-        btnGroup.style.display = (hasAndroid || hasPc) ? "flex" : "none";
-
       }
 
+      if (btnPc) btnPc.style.display = hasPc ? "flex" : "none";
+
+      // Mode dual: tambahkan class mode-dual agar layout desktop berdampingan
+      if (btnGroup) {
+        if (hasAndroid && hasPc) {
+          btnGroup.classList.add("mode-dual");
+        } else {
+          btnGroup.classList.remove("mode-dual");
+        }
+        btnGroup.style.display = (hasAndroid || hasPc || hasFallbackAll) ? "flex" : "none";
+      }
     }
 
 
