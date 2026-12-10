@@ -51,6 +51,26 @@
       </div>
     </div>
 
+    <!-- BANNER IKLAN CAROUSEL (Hanya tampil jika user masuk dengan token) -->
+    <div class="ad-carousel-wrapper" id="adCarousel" style="display:none;">
+      <div class="ad-carousel-track" id="adCarouselTrack">
+        <div class="ad-carousel-slide">
+          <img alt="Iklan 1" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhGZStJDop463e0OUWqIuTHjn_LExxUlD7erI7IBexM7MgDrfiO6ETd9bLvcbXCsSS1wREGn56h9j7ZPdeceeoJ5A7R3_pvrJoBI9g35d_Un_hNiNMh2XyGH9KGvO0rAin3WtHuodcp22zZjdMU4P5jCc6OEaOErAQCQxI42bv0UCNjzIY/s1600/1796895376595.jpg" />
+        </div>
+        <div class="ad-carousel-slide">
+          <img alt="Iklan 2" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCbl3kmlQepMOOmKXkeJuGBNrZTjl9sXma3Fcp3tva_9wzU3N_lDhiYt0ZGDaWjxLWiDaBG7TEHRNwsUCS1KASxo6wF6-LT7AjMaBDlqsdZqVsr_k25JIL23A409oT5nQnmyeecY1TYK57o1CoJR19AN_JLHiplDwSdpsuDeWZNnLde8c/s1600/1796895755897.jpg" />
+        </div>
+        <div class="ad-carousel-slide">
+          <img alt="Iklan 3" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjQbtAlDdneGc0cRRhyd9fw2NJ4EgOk2HnZRUssOfATbKWAtrIGvIyWIQtCaHsYY4ZJfzABkLX3Nslgus9KOrAE52V259AdTbA_vG5kXEpDBG7Xm-beXsfIKgSNEUstPozLvRkcojgsmLWJo71xpkqkF1616kRukidGQIAsdeRNQMY5JVk/s1600/1796896036656.jpg" />
+        </div>
+      </div>
+      <div class="ad-carousel-dots" id="adCarouselDots">
+        <button aria-label="Slide 1" class="ad-dot active" onclick="goToAdSlide(0)" type="button"></button>
+        <button aria-label="Slide 2" class="ad-dot" onclick="goToAdSlide(1)" type="button"></button>
+        <button aria-label="Slide 3" class="ad-dot" onclick="goToAdSlide(2)" type="button"></button>
+      </div>
+    </div>
+
     <div class="portal-tabs" role="tablist">
       <button aria-selected="true" class="tab-btn active" id="tabFreeBtn" onclick="switchTab('FREE')" role="tab" type="button">🎁 Akses Gratis</button>
       <button aria-selected="false" class="tab-btn" id="tabPremBtn" onclick="switchTab('PREMIUM')" role="tab" type="button">👑 Akses Premium (5k)</button>
