@@ -1785,7 +1785,7 @@
 let adCarouselIndex = 0;
 let adCarouselTimer = null;
 const AD_SLIDE_COUNT = 3;
-const AD_SLIDE_INTERVAL_MS = 10000;
+const AD_SLIDE_INTERVAL_MS = 5000;
 
 function updateAdCarouselUI() {
   const track = document.getElementById("adCarouselTrack");
