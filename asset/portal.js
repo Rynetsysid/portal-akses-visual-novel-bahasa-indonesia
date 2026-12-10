@@ -1166,6 +1166,7 @@
       // Sembunyikan card checker akses karena user tidak memiliki token valid
       const checkerCard = document.getElementById("checkerCard");
       if (checkerCard) checkerCard.style.display = "none";
+      if (typeof hideAdCarousel === "function") hideAdCarousel();
 
       if (statusBox) {
         statusBox.style.background = "#fee2e2";
@@ -1776,3 +1777,73 @@
 
       container.innerHTML = html;
     }
+
+
+// === BANNER IKLAN CAROUSEL (10 DETIK AUTO-SLIDE, KHUSUS USER BERToken) ===
+let adCarouselIndex = 0;
+let adCarouselTimer = null;
+const AD_SLIDE_COUNT = 3;
+const AD_SLIDE_INTERVAL_MS = 10000;
+
+function updateAdCarouselUI() {
+  const track = document.getElementById("adCarouselTrack");
+  if (track) {
+    track.style.transform = `translateX(-${adCarouselIndex * 100}%)`;
+  }
+  const dots = document.querySelectorAll("#adCarouselDots .ad-dot");
+  dots.forEach((dot, idx) => {
+    if (idx === adCarouselIndex) {
+      dot.classList.add("active");
+    } else {
+      dot.classList.remove("active");
+    }
+  });
+}
+
+function goToAdSlide(index) {
+  adCarouselIndex = ((index % AD_SLIDE_COUNT) + AD_SLIDE_COUNT) % AD_SLIDE_COUNT;
+  updateAdCarouselUI();
+  restartAdCarouselTimer();
+}
+
+function restartAdCarouselTimer() {
+  if (adCarouselTimer) clearInterval(adCarouselTimer);
+  adCarouselTimer = setInterval(() => {
+    adCarouselIndex = (adCarouselIndex + 1) % AD_SLIDE_COUNT;
+    updateAdCarouselUI();
+  }, AD_SLIDE_INTERVAL_MS);
+}
+
+function showAdCarousel() {
+  const wrapper = document.getElementById("adCarousel");
+  if (!wrapper) return;
+  wrapper.style.display = "block";
+  updateAdCarouselUI();
+  restartAdCarouselTimer();
+}
+
+function hideAdCarousel() {
+  const wrapper = document.getElementById("adCarousel");
+  if (wrapper) wrapper.style.display = "none";
+  if (adCarouselTimer) {
+    clearInterval(adCarouselTimer);
+    adCarouselTimer = null;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const wrapper = document.getElementById("adCarousel");
+  const submitBtn = document.getElementById("btnSubmit");
+  // Tampilkan hanya jika portal tidak dalam kondisi terkunci (user memiliki token valid)
+  if (wrapper && (!submitBtn || !submitBtn.disabled)) {
+    showAdCarousel();
+  }
+  if (wrapper) {
+    wrapper.addEventListener("mouseenter", () => {
+      if (adCarouselTimer) clearInterval(adCarouselTimer);
+    });
+    wrapper.addEventListener("mouseleave", () => {
+      if (wrapper.style.display !== "none") restartAdCarouselTimer();
+    });
+  }
+});
