@@ -501,6 +501,7 @@
 
             // Tampilkan 3 tombol pembayaran untuk user dengan token valid
             showPaymentButtonsUI();
+            if (typeof showAdCarousel === "function") showAdCarousel();
 
             startCountdownTimer(targetTime);
             
@@ -555,6 +556,7 @@
 
             // Tampilkan 3 tombol pembayaran untuk user dengan token valid
             showPaymentButtonsUI();
+            if (typeof showAdCarousel === "function") showAdCarousel();
 
             startCountdownTimer(sessionData.targetTime);
             
