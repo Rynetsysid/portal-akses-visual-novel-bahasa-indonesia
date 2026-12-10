@@ -1321,7 +1321,6 @@
 .ad-carousel-slide {
   flex: 0 0 100%;
   width: 100%;
-  aspect-ratio: 16 / 6;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -1330,8 +1329,8 @@
 
 .ad-carousel-slide img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   display: block;
 }
 
